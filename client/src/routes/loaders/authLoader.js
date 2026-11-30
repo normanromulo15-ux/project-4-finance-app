@@ -6,7 +6,7 @@ export default async function authLoader() {
     await checkAuthentication();
     return;
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     return redirect("/login");
   }
 }
