@@ -147,17 +147,19 @@ export default function Login() {
               <p>Sign In</p>
             </button>
           </form>
-          <p className="text-center text-sm md:text-base">
-            Don't have an account?{" "}
-            <span
-              className="transition-all duration-75 hover:underline cursor-pointer font-semibold text-[#2830c9]"
-              onClick={() => {
-                navigate("/register");
-              }}
-            >
-              Register here.
-            </span>
-          </p>
+          {!isCredentialsSubmitted && (
+            <p className="text-center text-sm md:text-base">
+              Don't have an account?{" "}
+              <span
+                className="transition-all duration-75 hover:underline cursor-pointer font-semibold text-[#2830c9]"
+                onClick={() => {
+                  navigate("/register");
+                }}
+              >
+                Register here.
+              </span>
+            </p>
+          )}
         </section>
       </main>
       <Footer />
