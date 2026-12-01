@@ -137,15 +137,14 @@ export default function Login() {
                     )}
                   </div>
                 </div>
+                <button
+                  className={`transition-all duration-200 cursor-pointer hover:bg-[#2228A8] disabled:bg-gray-300 disabled:cursor-not-allowed flex justify-center items-center bg-[#2830c9] rounded-full p-2 text-white font-medium ${isEnableSignIn && "active:scale-95"}`}
+                  disabled={!isEnableSignIn}
+                >
+                  <p>Sign In</p>
+                </button>
               </>
             )}
-
-            <button
-              className={`transition-all duration-200 cursor-pointer hover:bg-[#2228A8] disabled:bg-gray-300 disabled:cursor-not-allowed flex justify-center items-center bg-[#2830c9] rounded-full p-2 text-white font-medium ${isEnableSignIn && "active:scale-95"}`}
-              disabled={!isEnableSignIn}
-            >
-              <p>Sign In</p>
-            </button>
           </form>
           {!isCredentialsSubmitted && (
             <p className="text-center text-sm md:text-base">
