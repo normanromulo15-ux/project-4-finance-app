@@ -553,8 +553,8 @@ router.get("/monthly-net-change", authenticateUser, async (req, res) => {
         ` SELECT COALESCE(SUM(interest_amount),0) AS monthly_interest_earned
           FROM interest_credits
           WHERE user_id = $1
-          AND interest_date >= DATE_TRUNC('month', CURRENT_TIMESTAMP, 'Asia/Manila')::DATE
-          AND interest_date < (DATE_TRUNC('month', CURRENT_TIMESTAMP, 'Asia/Manila')::DATE + INTERVAL '1 month')`,
+          AND interest_date >= DATE_TRUNC('month', CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Manila')::DATE
+          AND interest_date < (DATE_TRUNC('month', CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Manila') + INTERVAL '1 month')::DATE`,
         [userId],
       );
 

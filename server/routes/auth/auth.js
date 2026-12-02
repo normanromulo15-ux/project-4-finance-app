@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import crypto from "node:crypto";
 import { months } from "../../utils/constants.js";
+import redisClient from "../../redis.js";
 
 dotenv.config();
 
@@ -217,6 +218,9 @@ router.delete("/logout", async (req, res) => {
     await db.query("DELETE FROM refresh_tokens WHERE token=$1", [
       hashedRefreshToken,
     ]);
+
+    // DELETE ALL CACHE IN REDIS ASSOCIATED WITH THE USER
+    await redisClient.flushAll();
 
     res.clearCookie("refreshToken", {
       httpOnly: true,
