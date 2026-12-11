@@ -48,7 +48,7 @@ export default function Accounts(props) {
       label = `+${formatCurrency(monthlyNetBalanceChange)}`;
     } else if (monthlyNetBalanceChange < 0) {
       className = "text-red-700";
-      label = `-${formatCurrency(monthlyNetBalanceChange)}`;
+      label = `${formatCurrency(monthlyNetBalanceChange)}`;
     } else {
       className = "text-gray-700";
       label = "-";
