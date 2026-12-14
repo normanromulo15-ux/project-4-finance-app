@@ -25,7 +25,7 @@ export default function LogoutButton() {
       sessionStorage.clear();
       navigate("/login");
     } catch (error) {
-      console.error(error);
+      console.error(error.message);
     }
   }
 

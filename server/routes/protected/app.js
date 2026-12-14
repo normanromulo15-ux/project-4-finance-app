@@ -10,6 +10,7 @@ import {
   periods,
   transactionCategories,
 } from "../../utils/constants.js";
+import { deleteAllUserCache } from "../../common/services/cache.js";
 
 const router = express.Router();
 
@@ -166,6 +167,9 @@ router.post("/transfer", authenticateUser, async (req, res) => {
     );
 
     await client.query("COMMIT");
+
+    // DELETE ALL CACHE IN REDIS ASSOCIATED WITH THE USER
+    await deleteAllUserCache();
 
     res.status(201).json({
       storedFundTransferReferenceId,

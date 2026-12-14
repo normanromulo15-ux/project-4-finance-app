@@ -55,17 +55,27 @@ export default function FundTransfer() {
       label,
     };
   });
-  const isDisableConfirmButton =
-    !originAccount ||
-    !destinationAccount ||
-    !transferAmount ||
-    transferFeePercentage === "";
+  const [isEnableConfirmButton, setIsEnableConfirmButton] = useState(false);
 
   useEffect(() => {
     const amountToTransfer =
       Number(transferAmount) * (1 - Number(transferFeePercentage) / 100);
     setFinalTransferAmount(formatCurrency(amountToTransfer));
   }, [transferAmount, transferFeePercentage]);
+
+  useEffect(() => {
+    setIsEnableConfirmButton(
+      originAccount &&
+        destinationAccount &&
+        transferAmount &&
+        transferFeePercentage !== "",
+    );
+  }, [
+    originAccount,
+    destinationAccount,
+    transferAmount,
+    transferFeePercentage,
+  ]);
 
   // Function to handle the user's inputs of the transfer details
   function handleTransferDetails(e) {
@@ -96,8 +106,9 @@ export default function FundTransfer() {
 
   // Function to handle the submission of the fund transfer
   async function handleFundTransferSubmission(e) {
-    e.preventDefault();
     try {
+      e.preventDefault();
+      setIsEnableConfirmButton(false);
       const response = await transferFunds(transferDetails);
       const {
         storedFundTransferReferenceId: referenceNumber,
@@ -112,7 +123,11 @@ export default function FundTransfer() {
       setSuccessfulTransactionDetails(transactionDetails);
       navigate("/transfer/success");
     } catch (error) {
-      console.error(error);
+      console.error(error.message);
+    } finally {
+      setTimeout(() => {
+        setIsEnableConfirmButton(true);
+      }, 1000);
     }
   }
 
@@ -296,8 +311,8 @@ export default function FundTransfer() {
             </span>
           </p>
           <button
-            className={`transition-all duration-200 cursor-pointer w-full mt-auto bg-[#2830c9] text-white text-lg font-medium px-4 py-2 rounded-4xl disabled:bg-gray-300 disabled:cursor-not-allowed lg:mt-0 ${!isDisableConfirmButton && "active:scale-95"} ${theme === "dark" ? "hover:bg-[#363ED6] disabled:bg-gray-400" : "hover:bg-[#2228A8] disabled:bg-gray-300"}`}
-            disabled={isDisableConfirmButton}
+            className={`transition-all duration-200 cursor-pointer w-full mt-auto bg-[#2830c9] text-white text-lg font-medium px-4 py-2 rounded-4xl disabled:bg-gray-300 disabled:cursor-not-allowed lg:mt-0 ${isEnableConfirmButton && "active:scale-95"} ${theme === "dark" ? "hover:bg-[#363ED6] disabled:bg-gray-400" : "hover:bg-[#2228A8] disabled:bg-gray-300"}`}
+            disabled={!isEnableConfirmButton}
             type="submit"
           >
             Confirm
