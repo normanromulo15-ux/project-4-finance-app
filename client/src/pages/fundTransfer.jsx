@@ -10,7 +10,7 @@ export default function FundTransfer() {
   const navigate = useNavigate();
   const theme = localStorage.getItem("theme");
   const setSuccessfulTransactionDetails = useSuccessfulTransactionStore(
-    (state) => state.useSuccessfulTransactionStore,
+    (state) => state.setSuccessfulTransactionDetails,
   );
   const [amountInputType, setAmountInputType] = useState("number");
   const [transferDetails, setTransferDetails] = useState({
